@@ -11,9 +11,9 @@ folderInput.addEventListener("change", (event) => {
   const files = Array.from(event.target.files);
 
   // Filter only media files and sort them alphabetically and ignore casing
-  mediaFiles = files
+   mediaFiles = files
     .filter((file) => /\.(mp3|mp4)$/i.test(file.name))
-    .sort((a, b) => a.name.localeCompare(b.name));
+	.sort((a, b) => a.name.localeCompare(b.name));
 
   renderPlaylist();
 
