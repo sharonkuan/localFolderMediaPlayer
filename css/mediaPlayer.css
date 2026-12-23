@@ -28,3 +28,12 @@
         background: #dbe7f5;
         font-weight: 600;
       }
+
+      .btn {
+  display: inline-block;
+  padding: 8px 16px;
+  margin: 4px;
+  border: 1px solid #888;
+  border-radius: 6px;
+  cursor: pointer;
+}

@@ -10,9 +10,9 @@ let currentIndex = 0;
 folderInput.addEventListener("change", (event) => {
   const files = Array.from(event.target.files);
 
-  // Filter only media files and sort them alphabetically
+  // Filter only media files and sort them alphabetically and ignore casing
   mediaFiles = files
-    .filter((file) => file.name.toLowerCase())
+    .filter((file) => /\.(mp3|mp4)$/i.test(file.name))
     .sort((a, b) => a.name.localeCompare(b.name));
 
   renderPlaylist();
@@ -22,6 +22,14 @@ folderInput.addEventListener("change", (event) => {
   } else {
     nowPlayingEl.textContent = "No media files found in that folder.";
   }
+});
+
+document.getElementById("filePicker")?.addEventListener("change", (event) => {
+  mediaFiles = Array.from(event.target.files)
+    .filter((file) => /\.(mp3|mp4)$/i.test(file.name))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  renderPlaylist();
+  if (mediaFiles.length > 0) playTrack(0);
 });
 
 // 2. Build the clickable list
@@ -87,4 +95,13 @@ mediaPlayer.addEventListener("loadedmetadata", () => {
     `Playing media ${currentIndex + 1}: ` +
     `${mediaFiles[currentIndex].name} | Duration: ` +
     `${durationSeconds.toFixed(2)} seconds (${formattedDuration})`;
+});
+
+// Clear both buttons' file text after a selection
+const inputs = document.querySelectorAll('input[type="file"]');
+
+inputs.forEach((input) => {
+  input.addEventListener("change", () => {
+    inputs.forEach((i) => (i.value = ""));
+  });
 });
