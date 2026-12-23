@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/mediaPlayer.css" />
+    <title>Local Folder Media Player</title>
+     <link rel="icon" type="image/png" href="/images/SharonLogo.png" />
+  </head>
+  <body>
+    <section>
+      <h1> <a href="index.html"
+        ><img
+          src="images/SharonLogo.png"
+          alt=""
+          aria-label="Home"
+          height="45"
+          width="45"
+      /></a>Local Folder Media Player</h1>
+
+      <label>
+        <input type="checkbox" id="loopCheckbox" checked /> Loop Playlist
+      </label>
+      <br />
+      <!-- Allows selecting an entire folder -->
+      <input type="file" id="folderInput" webkitdirectory multiple />
+
+      <p id="nowPlaying">Select a folder to start playing.</p>
+      <video id="mediaPlayer" controls></video>
+
+      <ol id="playlist"></ol>
+    </section>
+
+    <script src="js/mediaPlayer.js"></script>
+  </body>
+</html>

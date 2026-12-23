@@ -1,0 +1,30 @@
+ body {
+        font-family: system-ui, sans-serif;
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 1rem;
+        line-height: 1.5;
+      }
+      /* One element handles both audio and video files */
+      #mediaPlayer {
+        width: 100%;
+        max-height: 24rem;
+        background: #000;
+        border-radius: 4px;
+      }
+      #playlist {
+        padding-left: 1.5rem;
+      }
+      #playlist li {
+        cursor: pointer;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+      }
+      #playlist li:hover {
+        background: #eef2f7;
+      }
+      /* Highlights the track that is playing now */
+      #playlist li.active {
+        background: #dbe7f5;
+        font-weight: 600;
+      }
