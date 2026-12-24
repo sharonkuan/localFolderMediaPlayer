@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="css/mediaPlayer.css" />
     <title>Local Folder Media Player</title>
     <link rel="icon" type="image/png" href="/images/SharonLogo.png" />
+    <link rel="manifest" href="manifest.json" />
   </head>
   <body>
     <section>
@@ -39,5 +40,10 @@
     </section>
 
     <script src="js/mediaPlayer.js"></script>
+    <script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+</script>
   </body>
 </html>
